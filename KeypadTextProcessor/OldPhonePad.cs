@@ -22,7 +22,9 @@ namespace KeypadTextProcessor
                 return string.Empty;
 
             var result = new StringBuilder();
-            var tokens = ParseInput(input);
+            
+            var normalizedInput = NormalizeInput(input);
+            var tokens = ParseInput(normalizedInput);
 
             foreach (var token in tokens)
             {
@@ -43,6 +45,31 @@ namespace KeypadTextProcessor
                     if (letter != '\0')
                         result.Append(letter);
                 }
+            }
+
+            return result.ToString();
+        }
+
+        private static string NormalizeInput(string input)
+        {
+            bool IsKey(char ch) => char.IsDigit(ch);
+
+            var result = new StringBuilder();
+            char? last = null;
+
+            foreach (char current in input)
+            {
+                // Insert a space when switching from one digit to a different digit
+                if (last.HasValue &&
+                    last != current &&
+                    IsKey(current) &&
+                    IsKey(last.Value))
+                {
+                    result.Append(' ');
+                }
+
+                result.Append(current);
+                last = current;
             }
 
             return result.ToString();
