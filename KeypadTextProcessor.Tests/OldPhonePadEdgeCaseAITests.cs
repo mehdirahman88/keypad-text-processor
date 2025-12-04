@@ -2,7 +2,7 @@ using Xunit;
 
 namespace KeypadTextProcessor.Tests
 {
-    public class OldPhonePadEdgeCaseTests
+    public class OldPhonePadEdgeCaseAITests
     {
         [Fact]
         public void OldPhonePad_MultipleBackspaces_HandlesCorrectly()
