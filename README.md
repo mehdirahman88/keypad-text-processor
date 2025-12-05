@@ -14,6 +14,8 @@ This project simulates an old phone keypad where:
 ## Keypad Mapping
 
 ```
+0: space
+1: &'(
 2: ABC
 3: DEF
 4: GHI
@@ -31,6 +33,7 @@ This project simulates an old phone keypad where:
 - `222#` → `C` (press 2 three times)
 - `222 2 22#` → `CAB` (C, pause, A, pause, B)
 - `44 33 555 555 666#` → `HELLO`
+- `4433555555666#` → `HELLO`
 - `2 22 *#` → `A` (A, B, then backspace removes B)
 
 ## Project Structure
@@ -43,15 +46,18 @@ KeypadTextProcessor/
 │   └── Program.cs              # Demo program
 ├── KeypadTextProcessor.Tests/
 │   ├── KeypadTextProcessor.Tests.csproj
-│   ├── OldPhonePadTests.cs     # Basic functionality tests
-│   └── OldPhonePadEdgeCaseTests.cs # Edge case tests
+│   ├── OldPhonePadBasicTests.cs        # Basic functionality tests
+│   ├── OldPhonePadBasicAITests.cs      # AI-generated basic tests
+│   ├── OldPhonePadEdgeCaseAITests.cs   # AI-generated edge case tests
+│   └── OldPhonePadExhaustiveTests.cs   # Exhaustive test coverage
+├── .gitignore
 ├── KeypadTextProcessor.sln
 └── README.md
 ```
 
 ## Prerequisites
 
-- .NET 8.0 SDK or later
+- .NET 10.0 SDK or later
 - Visual Studio, VS Code, or any C# compatible IDE
 
 ## Installation
@@ -139,8 +145,7 @@ The `OldPhonePad.ProcessInput()` method:
 
 - **Robust Input Parsing**: Handles spaces, special characters, and mixed sequences
 - **Edge Case Handling**: 
-  - Invalid keys (0, 1)
-  - Too many presses for a key
+  - Too many presses for a key, respects periodicity
   - Backspace on empty string
   - Multiple consecutive backspaces
   - Missing or early send commands
@@ -163,9 +168,6 @@ This project was developed using Test-Driven Development:
 2. **Green**: Implement minimal code to pass tests
 3. **Refactor**: Improve code while maintaining test coverage
 
-Test files:
-- `OldPhonePadTests.cs`: Core functionality tests
-- `OldPhonePadEdgeCaseTests.cs`: Edge cases and error conditions
 
 ## API Reference
 
