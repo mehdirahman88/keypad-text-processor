@@ -196,4 +196,4 @@ string result = OldPhonePad.ProcessInput("44 33 555 555 666#");
 
 ## License
 
-This project is provided as-is for educational and demonstration purposes.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
