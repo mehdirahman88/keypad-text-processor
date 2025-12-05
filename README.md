@@ -1,6 +1,6 @@
 # Old Phone Keypad Text Processor
 
-A C# implementation of an old phone keypad text processor that converts numeric keypad input into text, following Test-Driven Development (TDD) principles.
+A C# implementation of an old phone keypad text processor that converts numeric keypad input into text, following Test-Driven Development (TDD) principles and GitHub workflows.
 
 ## Problem Description
 
