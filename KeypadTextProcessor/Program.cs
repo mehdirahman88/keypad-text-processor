@@ -40,13 +40,13 @@ while (true)
 {
     Console.Write("Enter input: ");
     string? userInput = Console.ReadLine();
-    
+
     if (string.IsNullOrEmpty(userInput) || userInput.ToLower() == "quit")
         break;
-    
+
     if (!userInput.Contains('#'))
         userInput += "#";
-    
+
     string output = OldPhonePad.ProcessInput(userInput);
     Console.WriteLine($"Result: \"{output}\"");
     Console.WriteLine();

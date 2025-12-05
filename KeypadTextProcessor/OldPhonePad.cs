@@ -24,7 +24,7 @@ namespace KeypadTextProcessor
                 return string.Empty;
 
             var result = new StringBuilder();
-            
+
             var normalizedInput = NormalizeInput(input);
             var tokens = ParseInput(normalizedInput);
 
@@ -145,7 +145,7 @@ namespace KeypadTextProcessor
                 return '\0';
 
             string letters = KeypadMapping[key];
-            
+
             // Press count should be within the range of available letters
             if (pressCount < 1)
                 return '\0';

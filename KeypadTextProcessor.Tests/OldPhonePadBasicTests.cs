@@ -12,7 +12,7 @@ namespace KeypadTextProcessor.Tests
         {
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal(expected, result);
         }
@@ -30,7 +30,7 @@ namespace KeypadTextProcessor.Tests
         {
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal(expected, result);
         }

@@ -9,10 +9,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange
             string input = "2#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("A", result);
         }
@@ -22,10 +22,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange
             string input = "22#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("B", result);
         }
@@ -35,10 +35,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange
             string input = "222#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("C", result);
         }
@@ -48,10 +48,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange - "222 2 22" should return "CAB"
             string input = "222 2 22#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("CAB", result);
         }
@@ -61,10 +61,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange - 2(A) 3(D) 4(G)
             string input = "2 3 4#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("ADG", result);
         }
@@ -74,10 +74,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange - A, B, backspace should return A
             string input = "2 22 *#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("A", result);
         }
@@ -87,10 +87,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange
             string input = "#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("", result);
         }
@@ -100,10 +100,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange
             string input = "2 22 222#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("ABC", result);
         }
@@ -113,10 +113,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange
             string input = "3 33 333#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("DEF", result);
         }
@@ -126,10 +126,10 @@ namespace KeypadTextProcessor.Tests
         {
             // Arrange
             string input = "9 99 999 9999#";
-            
+
             // Act
             string result = OldPhonePad.ProcessInput(input);
-            
+
             // Assert
             Assert.Equal("WXYZ", result);
         }
