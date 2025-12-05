@@ -31,45 +31,6 @@ namespace KeypadTextProcessor.Tests
         }
 
         [Fact]
-        public void OldPhonePad_InvalidKeyPressed_IgnoresInvalidKey()
-        {
-            // Arrange - 1 is not a valid key for letters
-            string input = "2 1 22#";
-            
-            // Act
-            string result = OldPhonePad.ProcessInput(input);
-            
-            // Assert
-            Assert.Equal("AB", result);
-        }
-
-        [Fact]
-        public void OldPhonePad_TooManyPressesOnKey_IgnoresExcess()
-        {
-            // Arrange - Key 2 only has 3 letters (ABC), so 2222 should be ignored
-            string input = "2222#";
-            
-            // Act
-            string result = OldPhonePad.ProcessInput(input);
-            
-            // Assert
-            Assert.Equal("", result);
-        }
-
-        [Fact]
-        public void OldPhonePad_MixedValidAndInvalidSequences_ProcessesValidOnly()
-        {
-            // Arrange
-            string input = "2 0000 22 1111 222#";
-            
-            // Act
-            string result = OldPhonePad.ProcessInput(input);
-            
-            // Assert
-            Assert.Equal("ABC", result);
-        }
-
-        [Fact]
         public void OldPhonePad_OnlySpaces_ReturnsEmpty()
         {
             // Arrange
@@ -145,19 +106,6 @@ namespace KeypadTextProcessor.Tests
             
             // Assert
             Assert.Equal("PQRS", result);
-        }
-
-        [Fact]
-        public void OldPhonePad_MixedKeysAndNumbers_ProcessesOnlyValidKeys()
-        {
-            // Arrange - Mix of valid keys (2-9) and invalid (0,1)
-            string input = "2 0 3 1 4#";
-            
-            // Act
-            string result = OldPhonePad.ProcessInput(input);
-            
-            // Assert
-            Assert.Equal("ADG", result);
         }
 
         [Fact]

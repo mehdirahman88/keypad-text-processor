@@ -1,10 +1,5 @@
 using Xunit;
 
-// OldPhonePad(“33#”) => output: E
-// OldPhonePad(“227*#”) => output: B
-// OldPhonePad(“4433555 555666#”) => output: HELLO
-// OldPhonePad(“8 88777444666*664#”) => output: ?????
-
 namespace KeypadTextProcessor.Tests
 {
     public class OldPhonePadBasicTests

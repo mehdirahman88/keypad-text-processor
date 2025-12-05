@@ -6,6 +6,8 @@ namespace KeypadTextProcessor
     {
         private static readonly Dictionary<char, string> KeypadMapping = new()
         {
+            { '0', " " },
+            { '1', "&'(" },
             { '2', "ABC" },
             { '3', "DEF" },
             { '4', "GHI" },
@@ -145,10 +147,10 @@ namespace KeypadTextProcessor
             string letters = KeypadMapping[key];
             
             // Press count should be within the range of available letters
-            if (pressCount < 1 || pressCount > letters.Length)
+            if (pressCount < 1)
                 return '\0';
 
-            return letters[pressCount - 1];
+            return letters[(pressCount - 1) % letters.Length];
         }
     }
 }
