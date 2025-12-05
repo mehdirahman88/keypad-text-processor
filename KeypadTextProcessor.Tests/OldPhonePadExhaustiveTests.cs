@@ -11,7 +11,7 @@ namespace KeypadTextProcessor.Tests
         [InlineData("111#", "(")]
         [InlineData("2 0 3 1 4#", "A D&G")]
         [InlineData("2 1 22#", "A&B")]
-        [InlineData("2 0 3 1 4#", "A D&G")]
+        [InlineData("20314#", "A D&G")]
         [InlineData("4448117777066655#", "IT'S OK")]
         public void OldPhonePad_SpaceAndNonAlphbeticKeys_ReturnsExpected(string input, string expected)
         {
