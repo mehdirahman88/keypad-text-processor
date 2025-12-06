@@ -1,3 +1,4 @@
+using KeypadTextProcessor.Core;
 using Xunit;
 
 namespace KeypadTextProcessor.Tests

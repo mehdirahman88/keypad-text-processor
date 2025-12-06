@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace KeypadTextProcessor
+namespace KeypadTextProcessor.Core
 {
     public static class OldPhonePad
     {
