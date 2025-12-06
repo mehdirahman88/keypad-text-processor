@@ -2,7 +2,7 @@ using Xunit;
 
 namespace KeypadTextProcessor.Tests
 {
-    public class OldPhonePadEdgeCaseAITests
+    public class OldPhonePadEdgeCaseAiTests
     {
         [Fact]
         public void OldPhonePad_MultipleBackspaces_HandlesCorrectly()
@@ -47,7 +47,7 @@ namespace KeypadTextProcessor.Tests
         public void OldPhonePad_NullInput_ReturnsEmpty()
         {
             // Arrange
-            string input = null;
+            string? input = null;
 
             // Act
             string result = OldPhonePad.ProcessInput(input);

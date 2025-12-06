@@ -2,7 +2,7 @@ using Xunit;
 
 namespace KeypadTextProcessor.Tests
 {
-    public class OldPhonePadBasicAITests
+    public class OldPhonePadBasicAiTests
     {
         [Fact]
         public void OldPhonePad_SingleLetterA_ReturnsA()
