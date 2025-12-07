@@ -4,6 +4,8 @@ namespace KeypadTextProcessor.Core
 {
     public static class OldPhonePad
     {
+        private static readonly IInputTokenizer Tokenizer = new DefaultTokenizer();
+        
         private static readonly Dictionary<char, string> KeypadMapping = new()
         {
             { '0', " " },
@@ -24,9 +26,8 @@ namespace KeypadTextProcessor.Core
                 return string.Empty;
 
             var result = new StringBuilder();
-
-            var normalizedInput = NormalizeInput(input);
-            var tokens = ParseInput(normalizedInput);
+            
+            var tokens = Tokenizer.Tokenize(input);
 
             foreach (var token in tokens)
             {
@@ -50,74 +51,6 @@ namespace KeypadTextProcessor.Core
             }
 
             return result.ToString();
-        }
-
-        private static string NormalizeInput(string input)
-        {
-            bool IsKey(char ch) => char.IsDigit(ch);
-
-            var result = new StringBuilder();
-            char? last = null;
-
-            foreach (char current in input)
-            {
-                // Insert a space when switching from one digit to a different digit
-                if (last.HasValue &&
-                    last != current &&
-                    IsKey(current) &&
-                    IsKey(last.Value))
-                {
-                    result.Append(' ');
-                }
-
-                result.Append(current);
-                last = current;
-            }
-
-            return result.ToString();
-        }
-
-        private static List<string> ParseInput(string input)
-        {
-            var tokens = new List<string>();
-            var currentToken = new StringBuilder();
-
-            for (int i = 0; i < input.Length; i++)
-            {
-                char c = input[i];
-
-                if (c == ' ')
-                {
-                    // Space separates tokens
-                    if (currentToken.Length > 0)
-                    {
-                        tokens.Add(currentToken.ToString());
-                        currentToken.Clear();
-                    }
-                }
-                else if (c == '*' || c == '#')
-                {
-                    // Special characters are their own tokens
-                    if (currentToken.Length > 0)
-                    {
-                        tokens.Add(currentToken.ToString());
-                        currentToken.Clear();
-                    }
-                    tokens.Add(c.ToString());
-                }
-                else
-                {
-                    currentToken.Append(c);
-                }
-            }
-
-            // Add the last token if any
-            if (currentToken.Length > 0)
-            {
-                tokens.Add(currentToken.ToString());
-            }
-
-            return tokens;
         }
 
         private static bool IsValidKeySequence(string token)
