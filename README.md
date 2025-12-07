@@ -41,15 +41,23 @@ This project simulates an old phone keypad where:
 ```
 KeypadTextProcessor/
 ├── KeypadTextProcessor/
+│   ├── Core/                           # Core business logic
+│   │   ├── IKeypadProcessor.cs         # Strategy interface for keypad processing
+│   │   ├── IInputTokenizer.cs          # Interface for input tokenization
+│   │   ├── MultiTapProcessor.cs        # Multi-tap strategy implementation
+│   │   ├── DefaultTokenizer.cs         # Default tokenization logic
+│   │   └── OldPhonePad.cs              # Main facade class
 │   ├── KeypadTextProcessor.csproj
-│   ├── OldPhonePad.cs          # Main implementation
-│   └── Program.cs              # Demo program
+│   └── Program.cs                      # Demo program
 ├── KeypadTextProcessor.Tests/
 │   ├── KeypadTextProcessor.Tests.csproj
 │   ├── OldPhonePadBasicTests.cs        # Basic functionality tests
 │   ├── OldPhonePadBasicAITests.cs      # AI-generated basic tests
 │   ├── OldPhonePadEdgeCaseAITests.cs   # AI-generated edge case tests
 │   └── OldPhonePadExhaustiveTests.cs   # Exhaustive test coverage
+├── .github/
+│   └── workflows/
+│       └── ci.yml                      # CI/CD pipeline
 ├── .gitignore
 ├── KeypadTextProcessor.sln
 └── README.md
@@ -114,7 +122,7 @@ KeypadTextProcessor/
 ### As a Library
 
 ```csharp
-using KeypadTextProcessor;
+using KeypadTextProcessor.Core;
 
 string result = OldPhonePad.ProcessInput("222 2 22#");
 Console.WriteLine(result); // Output: "CAB"
@@ -129,17 +137,36 @@ dotnet run --project KeypadTextProcessor
 
 ## Implementation Details
 
+### Architecture
+
+The project follows SOLID principles and uses design patterns for maintainability and extensibility:
+
+- **Strategy Pattern**: `IKeypadProcessor` allows different processing strategies (e.g., `MultiTapProcessor`)
+- **Dependency Injection**: Components are loosely coupled through interfaces
+- **Facade Pattern**: `OldPhonePad` acts as a facade for the entire system
+- **Separation of Concerns**:
+    - `IInputTokenizer` handles input parsing
+    - `IKeypadProcessor` handles character conversion logic
+- **Testable**: Every core components are independently testable.
+- **Extensible**: 
+  - Custom mapping
+  - Custom tokenizer
+  - T9 processor
+  - Streaming input processor
+
 ### Core Algorithm
 
 The `OldPhonePad.ProcessInput()` method:
 
-1. **Parsing**: Splits input into tokens separated by spaces
-2. **Token Processing**: 
+1. **Tokenization**: `DefaultTokenizer` splits input into tokens
+   - Groups consecutive identical digits
+   - Treats `*` and `#` as special tokens
+2. **Processing**: `MultiTapProcessor` converts tokens to characters
    - Consecutive identical digits → convert to corresponding letter
    - `*` → remove last character (backspace)
    - `#` → stop processing (send)
    - Invalid sequences → ignored
-3. **Letter Mapping**: Uses press count to index into letter arrays
+3. **Letter Mapping**: Uses press count to index into letter arrays with wrapping
 
 ### Key Features
 
