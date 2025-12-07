@@ -1,4 +1,4 @@
-using KeypadTextProcessor;
+using KeypadTextProcessor.Core;
 
 // Example usage of the OldPhonePad class
 Console.WriteLine("Old Phone Keypad Text Processor");
@@ -31,7 +31,7 @@ foreach (var (input, description) in testCases)
 }
 
 Console.WriteLine("Interactive mode - Enter your keypad input (end with #):");
-Console.WriteLine("Keys: 0(space), 1(puncutation), 2(ABC) 3(DEF) 4(GHI) 5(JKL) 6(MNO) 7(PQRS) 8(TUV) 9(WXYZ)");
+Console.WriteLine("Keys: 0(space), 1(punctuation), 2(ABC) 3(DEF) 4(GHI) 5(JKL) 6(MNO) 7(PQRS) 8(TUV) 9(WXYZ)");
 Console.WriteLine("Special: * (backspace), # (send), space (pause)");
 Console.WriteLine("Type 'quit' to exit");
 Console.WriteLine();
